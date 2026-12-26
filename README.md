@@ -1,6 +1,6 @@
 <div align="center">
 
-![Sunshine Client Logo](https://avatars.githubusercontent.com/u/78095377?s=200&v=4)
+![Sunshine Client Logo]([https://avatars.githubusercontent.com/u/78095377?s=200&v=4](https://github.com/Sunshine-Client/Sunshine-Client-Android/blob/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png))
 
 # Sunshine Client — Android version
 
@@ -15,7 +15,7 @@
 [![Downloads](https://img.shields.io/github/downloads/Sunshine-Client/Sunshine-Client-Android/total.svg)](https://github.com/Sunshine-Client/Sunshine-Client-Android/releases)
 [![Android](https://img.shields.io/badge/Android-9.0%2B-green?style=flat-square&logo=android)](https://www.android.com/)
 
-**[Documentation](https://sunshine-client.github.io/?platform=android)** · **[Native mod development](https://sunshine-client.github.io/tutorials/develop/first-android-mod/)**
+**[Documentation](https://sunshine-client.github.io/)**
 
 </div>
 
