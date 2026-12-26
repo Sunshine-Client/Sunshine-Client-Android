@@ -1,6 +1,6 @@
 <div align="center">
 
-![Sunshine Client Logo]([https://avatars.githubusercontent.com/u/78095377?s=200&v=4](https://github.com/Sunshine-Client/Sunshine-Client-Android/blob/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png))
+![Sunshine Client Logo]([[https://avatars.githubusercontent.com/u/78095377?s=200&v=4](https://github.com/Sunshine-Client/Sunshine-Client-Android/blob/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png)](https://github.com/Sunshine-Client/Sunshine-Client-Android/blob/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png))
 
 # Sunshine Client — Android version
 
