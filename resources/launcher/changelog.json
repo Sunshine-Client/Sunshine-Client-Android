@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "headline": "Sunshine Client v1.0.0-beta",
+  "summary": "The Beta Release.",
+  "sections": [
+    {
+      "title": "v1.0.0-beta - Beta Release",
+      "items": [
+        {
+          "text": "Sunshine Client Release Version."
+        }
+      ]
+    }
+  ]
+}

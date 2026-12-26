@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "25-12-2026-Release",
+      "title": "Sunshine Client Android is now available!",
+      "summary": "Sunshine Client Beta Is Out!.",
+      "publishedAt": "25-12-2026",
+      "category": "Important",
+      "url": "https://discord.gg/ENwdAHjjtf",
+      "important": true,
+      "notify": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_cavell_name" translatable="false">ItsCavell</string>
+    <string name="about_cavell_role" translatable="false">Sunshine Client Developer</string>
+    <string name="about_maintainer_name" translatable="false">LeviLauncher maintainers and devs</string>
+    <string name="about_levilauncher_role" translatable="false">Original LeviLauncher team</string>
+</resources>
