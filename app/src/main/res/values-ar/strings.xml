@@ -509,7 +509,7 @@
     <string name="back">رجوع</string>
 
     <!-- Splash -->
-    <string name="splash_logo_desc">شعار الورقة</string>
+    <string name="splash_logo_desc">شعار Sunshine Client</string>
     <string name="minecraft_loading_title">جارٍ بدء Minecraft</string>
     <string name="minecraft_loading_subtitle">جارٍ تجهيز ملفات اللعبة والمودات المفعّلة</string>
     <string name="minecraft_loading_status_preparing">جارٍ تجهيز اللعبة</string>

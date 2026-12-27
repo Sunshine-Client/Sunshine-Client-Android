@@ -494,7 +494,7 @@
     <string name="back">ย้อนกลับ</string>
 
     <!-- Splash -->
-    <string name="splash_logo_desc">โลโก้ใบไม้</string>
+    <string name="splash_logo_desc">โลโก้ Sunshine Client</string>
     <string name="minecraft_loading_title">กำลังเริ่ม Minecraft</string>
     <string name="minecraft_loading_subtitle">กำลังเตรียมไฟล์เกมและม็อดที่เปิดใช้</string>
     <string name="minecraft_loading_status_preparing">กำลังเตรียมเกม</string>

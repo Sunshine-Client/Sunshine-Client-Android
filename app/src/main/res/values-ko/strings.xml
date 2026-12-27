@@ -494,7 +494,7 @@
     <string name="back">뒤로</string>
 
     <!-- Splash -->
-    <string name="splash_logo_desc">잎사귀 로고</string>
+    <string name="splash_logo_desc">Sunshine Client 로고</string>
     <string name="minecraft_loading_title">Minecraft 시작 중</string>
     <string name="minecraft_loading_subtitle">게임 파일과 활성화된 모드 준비 중</string>
     <string name="minecraft_loading_status_preparing">게임 준비 중</string>

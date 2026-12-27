@@ -497,7 +497,7 @@
     <string name="back">Atrás</string>
 
     <!-- Splash -->
-    <string name="splash_logo_desc">Logo de hoja</string>
+    <string name="splash_logo_desc">Logotipo de Sunshine Client</string>
     <string name="minecraft_loading_title">Iniciando Minecraft</string>
     <string name="minecraft_loading_subtitle">Preparando bibliotecas nativas y mods habilitados</string>
     <string name="minecraft_loading_status_preparing">Preparando entorno</string>

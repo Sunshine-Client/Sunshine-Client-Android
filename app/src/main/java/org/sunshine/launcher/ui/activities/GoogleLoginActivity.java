@@ -3,6 +3,7 @@ package org.sunshine.launcher.ui.activities;
 import android.annotation.SuppressLint;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.webkit.CookieManager;
 import android.webkit.WebChromeClient;
@@ -14,7 +15,6 @@ import android.widget.Toast;
 
 import org.sunshine.launcher.R;
 import org.sunshine.launcher.core.play.PlayClient;
-import org.sunshine.launcher.core.play.PlayException;
 import org.sunshine.launcher.ui.widget.UiKit;
 
 import java.util.concurrent.ExecutorService;
@@ -27,6 +27,7 @@ import java.util.concurrent.Executors;
  * passes through the launcher.
  */
 public class GoogleLoginActivity extends BaseActivity {
+    private static final String TAG = "GoogleLoginActivity";
     private static final String SIGN_IN_URL = "https://accounts.google.com/EmbeddedSetup";
     private static final String OAUTH_COOKIE = "oauth_token";
     /** The signed-in page marks the account it shows with data-email. */
@@ -115,7 +116,8 @@ public class GoogleLoginActivity extends BaseActivity {
                     setResult(RESULT_OK);
                     finish();
                 });
-            } catch (PlayException e) {
+            } catch (Exception e) {
+                Log.e(TAG, "Google Play sign-in failed", e);
                 runOnUiThread(() -> {
                     clearCookies();
                     if (isFinishing() || isDestroyed()) return;

@@ -7,6 +7,10 @@ public class InbuiltModsNative {
         if (libraryLoaded) return true;
         try {
             System.loadLibrary("inbuiltmods");
+            try {
+                System.loadLibrary("BedrockTools");
+            } catch (UnsatisfiedLinkError ignored) {
+            }
             libraryLoaded = true;
             return true;
         } catch (UnsatisfiedLinkError ignored) {

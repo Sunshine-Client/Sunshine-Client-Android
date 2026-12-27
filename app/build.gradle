@@ -186,7 +186,8 @@ android {
             keepDebugSymbols += [
                     "**/libpreloader.so",
                     "**/libgxcore.so",
-                    "**/libinbuiltmods.so"
+                    "**/libinbuiltmods.so",
+                    "**/libBedrockTools.so"
             ]
         }
         resources.excludes += [

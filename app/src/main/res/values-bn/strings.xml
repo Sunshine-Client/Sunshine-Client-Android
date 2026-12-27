@@ -497,7 +497,7 @@
     <string name="back">ফিরে যান</string>
 
     <!-- Splash -->
-    <string name="splash_logo_desc">পাতার লোগো</string>
+    <string name="splash_logo_desc">Sunshine Client-এর লোগো</string>
     <string name="minecraft_loading_title">Minecraft চালু হচ্ছে</string>
     <string name="minecraft_loading_subtitle">গেম ফাইল ও চালু মড প্রস্তুত হচ্ছে</string>
     <string name="minecraft_loading_status_preparing">গেম প্রস্তুত হচ্ছে</string>

@@ -2,6 +2,7 @@ package org.sunshine.launcher.util
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.util.Log
 import android.os.Handler
 import android.os.Looper
 import org.json.JSONObject
@@ -14,8 +15,13 @@ import androidx.annotation.Keep
 
 @Keep
 object NativeBridgeHelper {
+    private const val TAG = "NativeBridgeHelper"
+
     @Volatile
     private var gxcoreLoaded = false
+
+    @Volatile
+    private var gxcoreLoadFailure: Throwable? = null
 
     @JvmStatic
     fun getAppContext(): Context {
@@ -35,11 +41,22 @@ object NativeBridgeHelper {
                     System.loadLibrary("gxcore")
                     gxcoreLoaded = true
                     true
-                } catch (_: Throwable) {
+                } catch (error: LinkageError) {
+                    gxcoreLoadFailure = error
+                    Log.e(TAG, "Failed to load libgxcore.so", error)
+                    false
+                } catch (error: SecurityException) {
+                    gxcoreLoadFailure = error
+                    Log.e(TAG, "Loading libgxcore.so was denied", error)
                     false
                 }
             }
         }
+    }
+
+    @JvmStatic
+    fun gxCoreLoadFailure(): String? {
+        return gxcoreLoadFailure?.let { it.message ?: it.javaClass.simpleName }
     }
 
     @JvmStatic
@@ -74,7 +91,9 @@ object NativeBridgeHelper {
     @JvmStatic
     fun loadMinecraftRuntime(libraryPath: String, telemetryPath: String?) {
         if (!ensureGxCoreLoaded()) {
-            throw UnsatisfiedLinkError("Failed to load gxcore for the Minecraft runtime")
+            throw UnsatisfiedLinkError(
+                "Failed to load gxcore for the Minecraft runtime: ${gxCoreLoadFailure() ?: "unknown native loading error"}"
+            )
         }
         nativeLoadMinecraftRuntime(libraryPath, telemetryPath)?.let { error ->
             throw UnsatisfiedLinkError(error)
