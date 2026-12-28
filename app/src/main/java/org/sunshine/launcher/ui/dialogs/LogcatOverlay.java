@@ -17,6 +17,7 @@ import android.text.style.ForegroundColorSpan;
 import android.text.style.BackgroundColorSpan;
 import android.text.style.StyleSpan;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
@@ -44,6 +45,7 @@ import java.io.OutputStreamWriter;
 import java.io.RandomAccessFile;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
+import java.nio.file.Files;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.regex.Matcher;
@@ -54,6 +56,7 @@ import java.util.concurrent.Executors;
 
 
 public class LogcatOverlay extends FrameLayout {
+    private static final String TAG = "LogcatOverlay";
 
     private View overlayContainer;
     private RecyclerView recyclerView;
@@ -754,9 +757,24 @@ public class LogcatOverlay extends FrameLayout {
     }
 
     private void initHistoryFiles(Context ctx) {
-        File dir = ctx.getApplicationContext().getNoBackupFilesDir();
+        Context appContext = ctx.getApplicationContext();
+        File[] mediaDirs = appContext.getExternalMediaDirs();
+        if (mediaDirs == null || mediaDirs.length == 0 || mediaDirs[0] == null) {
+            Log.e(TAG, "External media directory is unavailable; log history cannot be persisted");
+            return;
+        }
+        File dir = new File(mediaDirs[0], "no_backup");
         historyFile = new File(dir, HISTORY_FILE_NAME);
         historyLockFile = new File(dir, HISTORY_LOCK_FILE_NAME);
+        try {
+            ensureHistoryDirectory();
+            File legacyHistoryFile = new File(appContext.getNoBackupFilesDir(), HISTORY_FILE_NAME);
+            if (!historyFile.exists() && legacyHistoryFile.isFile()) {
+                Files.copy(legacyHistoryFile.toPath(), historyFile.toPath());
+            }
+        } catch (Exception error) {
+            Log.e(TAG, "Failed to prepare log history at " + historyFile.getAbsolutePath(), error);
+        }
     }
 
     private void restorePersistedHistory(int generation) {
@@ -802,7 +820,8 @@ public class LogcatOverlay extends FrameLayout {
                     }
                     return lines;
                 }
-            } catch (Exception ignored) {
+            } catch (Exception error) {
+                Log.e(TAG, "Failed to read log history from " + historyFile.getAbsolutePath(), error);
                 return Collections.emptyList();
             }
         }
@@ -832,7 +851,9 @@ public class LogcatOverlay extends FrameLayout {
                         pendingHistoryTrimLines = 0;
                     }
                 }
-            } catch (Exception ignored) {}
+            } catch (Exception error) {
+                Log.e(TAG, "Failed to append log history to " + historyFile.getAbsolutePath(), error);
+            }
         }
     }
 
@@ -850,7 +871,9 @@ public class LogcatOverlay extends FrameLayout {
                     }
                     pendingHistoryTrimLines = 0;
                 }
-            } catch (Exception ignored) {}
+            } catch (Exception error) {
+                Log.e(TAG, "Failed to clear log history at " + historyFile.getAbsolutePath(), error);
+            }
         }
     }
 
@@ -882,10 +905,10 @@ public class LogcatOverlay extends FrameLayout {
         return lines;
     }
 
-    private void ensureHistoryDirectory() {
+    private void ensureHistoryDirectory() throws java.io.IOException {
         File parent = historyFile.getParentFile();
-        if (parent != null && !parent.exists()) {
-            parent.mkdirs();
+        if (parent == null || (!parent.isDirectory() && !parent.mkdirs() && !parent.isDirectory())) {
+            throw new java.io.IOException("Unable to create log history directory: " + parent);
         }
     }
 

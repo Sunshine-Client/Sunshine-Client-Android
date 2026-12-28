@@ -64,7 +64,7 @@ object NativeBridgeHelper {
         if (!ensureGxCoreLoaded()) {
             return false
         }
-        return nativeScanImage(inputPath)
+        return org.levimc.launcher.util.NativeBridgeHelper.nativeScanImage(inputPath)
     }
 
     @JvmStatic
@@ -72,7 +72,7 @@ object NativeBridgeHelper {
         if (!ensureGxCoreLoaded()) {
             return false
         }
-        return nativeRewriteImage(inputPath, outputPath)
+        return org.levimc.launcher.util.NativeBridgeHelper.nativeRewriteImage(inputPath, outputPath)
     }
 
     @JvmStatic
@@ -81,7 +81,7 @@ object NativeBridgeHelper {
             return false
         }
         return try {
-            nativeBootstrapGxCore()
+            org.levimc.launcher.util.NativeBridgeHelper.nativeBootstrapGxCore()
             true
         } catch (_: Throwable) {
             false
@@ -95,7 +95,7 @@ object NativeBridgeHelper {
                 "Failed to load gxcore for the Minecraft runtime: ${gxCoreLoadFailure() ?: "unknown native loading error"}"
             )
         }
-        nativeLoadMinecraftRuntime(libraryPath, telemetryPath)?.let { error ->
+        org.levimc.launcher.util.NativeBridgeHelper.nativeLoadMinecraftRuntime(libraryPath, telemetryPath)?.let { error ->
             throw UnsatisfiedLinkError(error)
         }
     }
@@ -173,16 +173,4 @@ object NativeBridgeHelper {
             t.printStackTrace()
         }
     }
-
-    @JvmStatic
-    private external fun nativeScanImage(inputPath: String): Boolean
-
-    @JvmStatic
-    private external fun nativeRewriteImage(inputPath: String, outputPath: String): Boolean
-
-    @JvmStatic
-    private external fun nativeBootstrapGxCore()
-
-    @JvmStatic
-    private external fun nativeLoadMinecraftRuntime(libraryPath: String, telemetryPath: String?): String?
 }

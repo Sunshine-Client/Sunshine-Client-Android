@@ -10,7 +10,6 @@ import android.os.Looper;
 import android.view.ViewGroup;
 import java.lang.ref.WeakReference;
 import org.sunshine.launcher.settings.FeatureSettings;
-import org.sunshine.launcher.core.minecraft.MinecraftLoadingActivity;
 import org.sunshine.launcher.ui.activities.SplashActivity;
 
 public class LogcatOverlayManager {
@@ -74,8 +73,7 @@ public class LogcatOverlayManager {
         Activity activity = currentActivity.get();
         boolean enabled = FeatureSettings.getInstance().isLogcatOverlayEnabled();
         boolean show = resumed && activity != null && !activity.isFinishing() && !activity.isDestroyed()
-                && !(activity instanceof SplashActivity) && !(activity instanceof MinecraftLoadingActivity)
-                && !gameHudHidden && enabled;
+                && !(activity instanceof SplashActivity) && !gameHudHidden && enabled;
         if (!show) {
             if (overlay != null) {
                 overlay.hide();

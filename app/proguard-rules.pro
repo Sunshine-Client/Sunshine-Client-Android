@@ -101,3 +101,5 @@
     !static !transient <fields>;
     <init>();
 }
+
+-keep class org.levimc.launcher.util.NativeBridgeHelper { *; }
