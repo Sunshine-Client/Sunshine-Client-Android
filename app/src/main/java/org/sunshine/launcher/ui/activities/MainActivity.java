@@ -56,6 +56,7 @@ import org.sunshine.launcher.util.StorageAccess;
 import org.sunshine.launcher.util.PermissionsHandler;
 import org.sunshine.launcher.util.PersonalizationManager;
 import org.sunshine.launcher.util.ResourcepackHandler;
+import org.sunshine.launcher.util.MinecraftUriHandler;
 
 import org.sunshine.launcher.util.UIHelper;
 import org.sunshine.launcher.core.content.ContentManager;
@@ -558,7 +559,17 @@ public class MainActivity extends BaseActivity {
         new LauncherPopup(anchor)
                 .width(240)
                 .action(1, getString(R.string.quick_launch), R.drawable.ic_qa_launch)
-                .onSelect(id -> startActivity(new Intent(this, QuickLaunchActivity.class)))
+                .action(2, getString(R.string.empirecraft), R.mipmap.empirecraft)
+                .onSelect(id -> {
+                    if (id == 1) {
+                        startActivity(new Intent(this, QuickLaunchActivity.class));
+                    } else if (id == 2) {
+                        Intent intent = new Intent(this, IntentHandler.class);
+                        intent.setAction(Intent.ACTION_VIEW);
+                        intent.setData(MinecraftUriHandler.buildAcceptRealmInvite("cjvsgtgPV64"));
+                        startActivity(intent);
+                    }
+                })
                 .show();
     }
 
