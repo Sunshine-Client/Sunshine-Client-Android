@@ -582,8 +582,6 @@
     <!-- Crash & Diagnostics -->
     <string name="crash_title">アプリがクラッシュしました</string>
     <string name="crash_upload">クラッシュレポートをアップロード</string>
-    <string name="discord_rich_presence">Discord Rich Presence</string>
-    <string name="discord_rich_presence_desc">ランチャーのアクティビティ、Minecraft のバージョン、経過時間を Discord に表示します</string>
     <string name="crash_details_title">クラッシュの詳細</string>
     <string name="crash_back_to_main">ホームに戻る</string>
     <string name="crash_share_log">ログを共有</string>
@@ -936,7 +934,6 @@
     <string name="maintainer">メンテナー</string>
     <string name="youtube">YouTube</string>
     <string name="github">GitHub</string>
-    <string name="discord">Discord</string>
     <string name="screenshot_date_format">日時: %1$s</string>
     <string name="pagination_page_of">%1$d / %2$s ページ</string>
     <string name="pagination_page_one">1 ページ</string>

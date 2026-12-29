@@ -41,7 +41,6 @@ import com.google.android.material.switchmaterial.SwitchMaterial;
 
 import org.sunshine.launcher.R;
 import org.sunshine.launcher.core.crash.CrashReporter;
-import org.sunshine.launcher.core.discord.DiscordPresence;
 import org.sunshine.launcher.preloader.PreloaderSignatureRulesManager;
 import org.sunshine.launcher.settings.FeatureSettings;
 import org.sunshine.launcher.ui.animation.DynamicAnim;
@@ -579,14 +578,6 @@ public class SettingsActivity extends BaseActivity {
         switchCrashUpload.setOnCheckedChangeListener((btn, checked) -> {
             fs.setCrashUploadEnabled(checked);
             CrashReporter.refreshCrashlyticsCollection(this);
-        });
-
-        SwitchMaterial switchDiscordPresence = findViewById(R.id.switch_discord_presence);
-        switchDiscordPresence.setChecked(fs.isDiscordRichPresenceEnabled());
-        switchDiscordPresence.setEnabled(DiscordPresence.isConfigured());
-        switchDiscordPresence.setOnCheckedChangeListener((btn, checked) -> {
-            fs.setDiscordRichPresenceEnabled(checked);
-            DiscordPresence.refresh();
         });
 
         SwitchMaterial switchManagedLogin = findViewById(R.id.switch_managed_login);
@@ -1351,8 +1342,6 @@ public class SettingsActivity extends BaseActivity {
         findViewById(R.id.settings_btn_github).setOnClickListener(v ->
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Sunshine-Client/Sunshine-Client-Android"))));
 
-        findViewById(R.id.settings_btn_discord).setOnClickListener(v ->
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://discord.gg/ENwdAHjjtf"))));
     }
 
     private void handleUpdateButtonClick() {

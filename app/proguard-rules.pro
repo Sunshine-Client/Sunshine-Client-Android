@@ -1,8 +1,5 @@
 -keepattributes Signature,InnerClasses,EnclosingMethod,*Annotation*,SourceFile,LineNumberTable
 
--keep class com.discord.** { *; }
--keep class org.sunshine.launcher.core.discord.DiscordPresenceNative { *; }
-
 -keep,includedescriptorclasses class org.sunshine.** { *; }
 
 -keepclasseswithmembers,includedescriptorclasses class * {

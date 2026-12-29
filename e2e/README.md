@@ -45,11 +45,14 @@ All placeholder output is logged under the `SunshinePlaceholder` tag.
   (Android 11+) works; the launcher itself only ships arm64-v8a.
 - **Play Store check**: add `dev.skip_play_store_check=true` to `local.properties`. Only debug
   builds read it; CI never sets it, so published APKs keep the check.
-- **Discord SDK library**: the launcher's prebuilt `libgxcore.so` links against
+- **Native SDK library**: the launcher's prebuilt `libgxcore.so` links against
   `libdiscord_partner_sdk.so`, so `app/libs/discord_partner_sdk.aar` must contain
   `jni/arm64-v8a/libdiscord_partner_sdk.so`. CI downloads the real AAR with a token; without access,
   take the library from a CI-built debug APK of the same commit
   (`gh run download <run id> -n Sunshine Client-debug-apk`) and add it to the local AAR.
+  This binary dependency is retained for Minecraft startup; the launcher's Discord RPC feature has
+  been removed. CI still needs `DISCORD_SDK_TOKEN` and `DISCORD_SDK_REPOSITORY` to obtain the native
+  library, or the built APK cannot load `libgxcore.so`.
 - **Launcher-managed login** must be off (the default), as the placeholder has no account.
 - The runner never replaces a real Minecraft install: if `com.mojang.minecraftpe` on the device is
   not the placeholder, it stops and asks you to uninstall it.

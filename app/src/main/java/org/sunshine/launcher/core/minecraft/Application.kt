@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.preference.PreferenceManager
 import org.sunshine.launcher.core.crash.CrashReporter
-import org.sunshine.launcher.core.discord.DiscordPresence
 import org.sunshine.launcher.core.packages.PackageService
 import org.sunshine.launcher.core.news.NewsNotificationHelper
 import org.sunshine.launcher.settings.FeatureSettings
@@ -26,7 +25,6 @@ class LauncherApplication : Application() {
         LogcatOverlayManager.init(this)
 
         preferences = PreferenceManager.getDefaultSharedPreferences(this)
-        DiscordPresence.initialize(this)
     }
 
     companion object {

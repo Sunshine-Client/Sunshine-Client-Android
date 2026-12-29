@@ -582,8 +582,6 @@
     <!-- Crash & Diagnostics -->
     <string name="crash_title">Uygulama çöktü</string>
     <string name="crash_upload">Çökme raporu yükleme</string>
-    <string name="discord_rich_presence">Discord Zengin Durum</string>
-    <string name="discord_rich_presence_desc">Başlatıcı etkinliğini, Minecraft sürümünü ve geçen süreyi Discord\'da göster</string>
     <string name="crash_details_title">Çökme ayrıntıları</string>
     <string name="crash_back_to_main">Ana Sayfaya Dön</string>
     <string name="crash_share_log">Günlüğü Paylaş</string>
@@ -936,7 +934,6 @@
     <string name="maintainer">Bakımcı</string>
     <string name="youtube">YouTube</string>
     <string name="github">GitHub</string>
-    <string name="discord">Discord</string>
     <string name="screenshot_date_format">Tarih: %1$s</string>
     <string name="pagination_page_of">Sayfa %1$d / %2$s</string>
     <string name="pagination_page_one">Sayfa 1</string>

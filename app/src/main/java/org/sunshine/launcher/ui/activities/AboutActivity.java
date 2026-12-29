@@ -23,7 +23,6 @@ public class AboutActivity extends BaseActivity {
     private static final String URL_ORG = "https://github.com/Sunshine-Client";
     private static final String URL_ISSUES = "https://github.com/Sunshine-Client/Sunshine-Client-Android/issues";
     private static final String URL_WEBSITE = "https://sunshine-client.github.io";
-    private static final String URL_DISCORD = "https://discord.gg/ENwdAHjjtf";
     private static final String URL_YOUTUBE = "https://www.youtube.com/@ItzCavell";
     private static final String URL_LEVILAUNCHER_YOUTUBE = "https://www.youtube.com/c/mrpokeg";
     private static final String URL_LICENSE = "https://github.com/Sunshine-Client/Sunshine-Client-Android/blob/HEAD/LICENSE";
@@ -78,7 +77,6 @@ public class AboutActivity extends BaseActivity {
         setupLinkButton(R.id.btn_github_repo, URL_REPO);
         setupLinkButton(R.id.btn_github_org, URL_ORG);
         setupLinkButton(R.id.btn_website, URL_WEBSITE);
-        setupLinkButton(R.id.btn_discord, URL_DISCORD);
         setupLinkButton(R.id.btn_issues, URL_ISSUES);
         setupLinkButton(R.id.btn_star_fork, URL_REPO);
         setupLinkButton(R.id.btn_youtube_maintainer, URL_LEVILAUNCHER_YOUTUBE);

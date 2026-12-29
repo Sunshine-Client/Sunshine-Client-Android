@@ -594,8 +594,6 @@
     <!-- Crash & Diagnostics -->
     <string name="crash_title">تعطل التطبيق</string>
     <string name="crash_upload">رفع تقرير التعطل</string>
-    <string name="discord_rich_presence">Discord Rich Presence</string>
-    <string name="discord_rich_presence_desc">اعرض نشاط المشغل وإصدار Minecraft والوقت المنقضي على Discord</string>
     <string name="crash_details_title">تفاصيل التعطل</string>
     <string name="crash_back_to_main">العودة إلى الرئيسية</string>
     <string name="crash_share_log">مشاركة السجل</string>
@@ -948,7 +946,6 @@
     <string name="maintainer">المشرف</string>
     <string name="youtube">YouTube</string>
     <string name="github">GitHub</string>
-    <string name="discord">Discord</string>
     <string name="screenshot_date_format">التاريخ: %1$s</string>
     <string name="pagination_page_of">الصفحة %1$d من %2$s</string>
     <string name="pagination_page_one">الصفحة 1</string>

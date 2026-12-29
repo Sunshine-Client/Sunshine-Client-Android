@@ -579,8 +579,6 @@
     <!-- Crash & Diagnostics -->
     <string name="crash_title">แอปขัดข้อง</string>
     <string name="crash_upload">อัปโหลดรายงานข้อขัดข้อง</string>
-    <string name="discord_rich_presence">Discord Rich Presence</string>
-    <string name="discord_rich_presence_desc">แสดงกิจกรรมตัวเปิดเกม เวอร์ชัน Minecraft และเวลาที่ผ่านไปบน Discord</string>
     <string name="crash_details_title">รายละเอียดข้อขัดข้อง</string>
     <string name="crash_back_to_main">กลับหน้าหลัก</string>
     <string name="crash_share_log">แชร์บันทึก</string>
@@ -933,7 +931,6 @@
     <string name="maintainer">ผู้ดูแล</string>
     <string name="youtube">YouTube</string>
     <string name="github">GitHub</string>
-    <string name="discord">Discord</string>
     <string name="screenshot_date_format">วันที่: %1$s</string>
     <string name="pagination_page_of">หน้า %1$d จาก %2$s</string>
     <string name="pagination_page_one">หน้า 1</string>

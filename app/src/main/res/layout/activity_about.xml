@@ -83,7 +83,6 @@
                     </LinearLayout>
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="2dp">
                         <com.google.android.material.button.MaterialButton android:id="@+id/btn_website" style="@style/Widget.Sunshine.AboutLink" android:text="@string/about_website" app:icon="@drawable/ic_ui_server" />
-                        <com.google.android.material.button.MaterialButton android:id="@+id/btn_discord" style="@style/Widget.Sunshine.AboutLink" android:text="@string/discord" android:layout_marginStart="4dp" app:icon="@drawable/ic_ui_group" />
                     </LinearLayout>
                     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/misc_about_license_tip" android:textAppearance="@style/TextAppearance.Sunshine.AboutCaption" android:layout_marginTop="6dp" />
                     <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="10dp" android:layout_marginBottom="10dp" android:background="@color/divider" android:importantForAccessibility="no" />
