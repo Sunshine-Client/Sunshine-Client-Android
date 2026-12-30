@@ -8,7 +8,7 @@ startup probes into the stub MainActivity, rendered frames, lifecycle commands a
 After the game is up it checks input delivery and a background/foreground cycle.
 
 Requirements: adb on PATH or in the Android SDK, one device (or --serial), and the local launcher
-setup described in e2e/README.md (Play Store check skip flag, Discord SDK library).
+setup described in e2e/README.md (Play Store check skip flag).
 Uses only the Python standard library.
 
 Usage: python e2e/run_e2e.py [--version 1.26.60.5] [--serial emulator-5554] [--skip-build]
@@ -23,7 +23,6 @@ import sys
 import threading
 import time
 import xml.etree.ElementTree as ET
-import zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 LAUNCHER_PACKAGE = 'org.sunshine.launcher'
@@ -193,10 +192,6 @@ class Run:
         text = open(props, encoding='utf-8').read() if os.path.exists(props) else ''
         if not re.search(r'^\s*dev\.skip_play_store_check\s*=\s*true\s*$', text, re.M):
             raise TestFailure('local.properties needs dev.skip_play_store_check=true (see e2e/README.md)')
-        aar = os.path.join(ROOT, 'app', 'libs', 'discord_partner_sdk.aar')
-        if not os.path.exists(aar) or 'jni/arm64-v8a/libdiscord_partner_sdk.so' not in zipfile.ZipFile(aar).namelist():
-            raise TestFailure('app/libs/discord_partner_sdk.aar has no jni/arm64-v8a/libdiscord_partner_sdk.so; '
-                              'libgxcore.so cannot load without it (see e2e/README.md)')
         devices = [l.split()[0] for l in self.device.run('devices').splitlines()[1:] if l.strip().endswith('device')]
         if not devices:
             raise TestFailure('no device connected')
