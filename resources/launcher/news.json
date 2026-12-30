@@ -5,7 +5,27 @@
       "id": "25-12-2026-Release",
       "title": "Sunshine Client Android is now available!",
       "summary": "Sunshine Client Beta Is Out!.",
-      "publishedAt": "25-12-2026",
+      "publishedAt": "2026-12-25T00:00:00Z",
+      "category": "Important",
+      "url": "https://sunshine-client.github.io",
+      "important": true,
+      "notify": true
+    },
+    {
+      "id": "26-12-2026-Release",
+      "title": "Sunshine Client Android v1.0.1-beta!",
+      "summary": "Sunshine Client v1.0.1-beta Is Out!.",
+      "publishedAt": "2026-12-26T00:00:00Z",
+      "category": "Important",
+      "url": "https://sunshine-client.github.io",
+      "important": true,
+      "notify": true
+    },
+    {
+      "id": "28-12-2026-Release",
+      "title": "Sunshine Client Android v1.1.0-beta!",
+      "summary": "Sunshine Client v1.1.0-beta Is Out!.",
+      "publishedAt": "2026-12-28T00:00:00Z",
       "category": "Important",
       "url": "https://sunshine-client.github.io",
       "important": true,

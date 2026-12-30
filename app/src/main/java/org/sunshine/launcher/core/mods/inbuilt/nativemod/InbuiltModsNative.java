@@ -8,7 +8,7 @@ public class InbuiltModsNative {
         try {
             System.loadLibrary("inbuiltmods");
             try {
-                System.loadLibrary("BedrockTools");
+                System.loadLibrary("SunshineClient");
             } catch (UnsatisfiedLinkError ignored) {
             }
             libraryLoaded = true;

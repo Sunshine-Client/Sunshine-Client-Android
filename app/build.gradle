@@ -79,7 +79,7 @@ android {
         minSdkVersion 28
         targetSdkVersion 35
         versionCode getVersionCodeByTimestamp()
-        versionName "1.0.1-beta"
+        versionName "1.1.0-beta"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField "String", "CURSEFORGE_API_KEY", groovy.json.JsonOutput.toJson(curseForgeApiKey)
         buildConfigField 'boolean', 'SKIP_PLAY_STORE_CHECK', 'false'
@@ -170,7 +170,7 @@ android {
                     "**/libpreloader.so",
                     "**/libgxcore.so",
                     "**/libinbuiltmods.so",
-                    "**/libBedrockTools.so"
+                    "**/libSunshineClient.so"
             ]
         }
         resources.excludes += [
